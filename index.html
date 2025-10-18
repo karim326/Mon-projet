@@ -1,0 +1,227 @@
+<?php
+$success = false;
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    $email = htmlspecialchars($_POST["email"]);
+    $password = htmlspecialchars($_POST["password"]);
+    // Ici tu peux ajouter la vérification du mot de passe
+    $success = true;
+}
+?>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connexion - Mon Site Pro</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background: linear-gradient(135deg, #f8fff8 0%, #e6f9e6 100%);
+            min-height: 100vh;
+        }
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #4CAF50;
+            padding: 18px 36px;
+            border-radius: 0 0 24px 24px;
+            box-shadow: 0 4px 24px rgba(76,175,80,0.13);
+            margin-bottom: 50px;
+            animation: fadeSlideIn 1s cubic-bezier(.77,0,.18,1) forwards;
+        }
+        .navbar .menu {
+            display: flex;
+            gap: 28px;
+        }
+        .navbar a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.15rem;
+            transition: color 0.2s;
+        }
+        .navbar a:hover {
+            color: #43e97b;
+        }
+        .navbar .socials {
+            display: flex;
+            gap: 18px;
+        }
+        .navbar .socials a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #fff;
+            transition: background 0.2s, transform 0.2s;
+            box-shadow: 0 2px 10px rgba(76,175,80,0.10);
+        }
+        .navbar .socials a:hover {
+            background: #43e97b;
+            transform: scale(1.13);
+        }
+        .navbar .socials img {
+            width: 22px;
+            height: 22px;
+        }
+        .container {
+            max-width: 420px;
+            margin: 40px auto 0 auto;
+        }
+        .bubble-box {
+            background: #fff;
+            border-radius: 32px;
+            box-shadow: 0 8px 40px rgba(76,175,80,0.13), 0 1.5px 8px rgba(76,175,80,0.08);
+            padding: 36px 28px 28px 28px;
+            animation: popIn 1.1s cubic-bezier(.77,0,.18,1);
+            position: relative;
+        }
+        @keyframes popIn {
+            0% { opacity: 0; transform: scale(0.85) translateY(40px);}
+            100% { opacity: 1; transform: scale(1) translateY(0);}
+        }
+        form {
+            margin: 0;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        input[type="email"], input[type="password"] {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 16px;
+            border: 1px solid #c3e6cb;
+            border-radius: 8px;
+            font-size: 1rem;
+            background: #f8fff8;
+            transition: border 0.2s;
+        }
+        input[type="email"]:focus, input[type="password"]:focus {
+            border: 1.5px solid #4CAF50;
+            outline: none;
+        }
+        input[type="submit"] {
+            background: linear-gradient(90deg, #4CAF50, #43e97b);
+            color: white;
+            padding: 12px 28px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.08rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 2px 8px rgba(76,175,80,0.10);
+            margin-top: 8px;
+        }
+        input[type="submit"]:hover {
+            background: linear-gradient(90deg, #43e97b, #4CAF50);
+            transform: scale(1.07) translateY(-2px);
+            box-shadow: 0 8px 24px rgba(76,175,80,0.18);
+        }
+        .options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 8px;
+        }
+        .options a {
+            color: #4CAF50;
+            text-decoration: none;
+            font-size: 0.98rem;
+            transition: color 0.2s;
+        }
+        .options a:hover {
+            color: #155724;
+            text-decoration: underline;
+        }
+        .success {
+            background: #d4edda;
+            color: #155724;
+            border: 1.5px solid #4CAF50;
+            padding: 14px;
+            border-radius: 12px;
+            margin-bottom: 22px;
+            text-align: center;
+            font-size: 1.08rem;
+            font-weight: 500;
+            animation: fadeSlideIn 1s;
+        }
+        @keyframes fadeSlideIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        @media (max-width: 600px) {
+            .navbar {
+                flex-direction: column;
+                gap: 12px;
+                padding: 18px 10px;
+            }
+            .container {
+                max-width: 98vw;
+                padding: 0 2vw;
+            }
+            .bubble-box {
+                padding: 18px 8px 18px 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="menu">
+            <a href="#">Accueil</a>
+            <a href="contact.html">Contact</a>
+            <a href="propos.html">À propos</a>
+        </div>
+        <div class="socials">
+            <a href="https://www.instagram.com/krm_ans_/" target="_blank" title="Instagram">
+                <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/instagram.svg" alt="Instagram">
+            </a>
+            <a href="https://www.facebook.com/amiri.jsk" target="_blank" title="Facebook">
+                <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/facebook.svg" alt="Facebook">
+            </a>
+            <a href="https://github.com/karim326" target="_blank" title="GitHub">
+                <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/github.svg" alt="GitHub">
+            </a>
+        </div>
+    </nav>
+    <div class="container">
+        <div class="bubble-box">
+            <?php if ($success): ?>
+                <div class="success">
+                    Bienvenue, connexion réussie pour <b><?php echo $email; ?></b> !
+                </div>
+            <?php endif; ?>
+            <form action="" method="post">
+                <label for="email">Email :</label>
+                <input type="email" id="email" name="email" required>
+                <label for="password">Mot de passe :</label>
+                <input type="password" id="password" name="password" required>
+                <div style="margin-bottom: 12px;">
+                    <input type="checkbox" id="showPassword" onclick="togglePassword()">
+                    <label for="showPassword" style="font-size:0.97rem;cursor:pointer;">Afficher le mot de passe</label>
+                </div>
+                <input type="submit" value="Connexion">
+                <div class="options">
+                    <a href="#">Mot de passe oublié ?</a>
+                    <a href="#">Inscription</a>
+                </div>
+            </form>
+        </div>
+    </div>
+    <script>
+    function togglePassword() {
+        var pwd = document.getElementById("password");
+        pwd.type = pwd.type === "password" ? "text" : "password";
+    }
+    </script>
+</body>
+</html>
